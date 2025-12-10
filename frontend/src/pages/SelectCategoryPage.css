@@ -1,0 +1,89 @@
+/* Define color variables for consistency */
+:root {
+  --color-municipal: #3b82f6; /* Blue */
+  --color-emergency: #ef4444; /* Red */
+  --color-other: #64748b;     /* Slate */
+  --background-color: #f8fafc; /* A very light gray, almost white */
+  --text-primary: #1e293b;
+  --text-secondary: #475569;
+  --card-background: #ffffff;
+  --card-border: #e2e8f0;
+}
+
+.category-page-container {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background-color: var(--background-color);
+  width: 100%;
+}
+
+.header-content {
+  text-align: center;
+  margin-bottom: 3rem;
+  max-width: 700px;
+}
+
+.header-content h1 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.header-content p {
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.category-card {
+  background-color: var(--card-background);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  padding: 2.5rem 2rem;
+  cursor: pointer;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease-out, box-shadow 0.2s ease-out;
+  
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.icon-wrapper {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: color-mix(in srgb, var(--icon-color) 15%, transparent);
+  color: var(--icon-color);
+  transition: background-color 0.2s ease;
+}
+
+.category-card:hover .icon-wrapper {
+  background-color: color-mix(in srgb, var(--icon-color) 25%, transparent);
+}
+
+
+.category-card span {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}

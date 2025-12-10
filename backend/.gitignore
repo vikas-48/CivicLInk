@@ -1,0 +1,31 @@
+# Virtual Environment
+# This folder contains all the installed Python packages and can be very large.
+# It should always be ignored and recreated from requirements.txt.
+venv/
+.venv/
+
+# Python cache files and logs
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.log
+
+# Environment Variables
+# This file contains secrets like your API keys and database URI.
+# MUST NOT be committed to version control for security reasons.
+.env
+
+# IDE and editor specific files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build and distribution artifacts
+dist/
+build/
+*.egg-info/
+
+# Flask instance folder
+instance/

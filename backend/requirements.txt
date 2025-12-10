@@ -1,0 +1,11 @@
+Flask
+flask-cors
+pymongo
+python-dotenv
+pillow
+requests
+geopy
+google-generativeai
+werkzeug
+SpeechRecognition
+pydub

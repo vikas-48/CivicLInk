@@ -1,0 +1,54 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Dependencies
+# This directory contains thousands of files and is the largest part of the project.
+# It should always be ignored and recreated by running 'npm install'.
+/node_modules
+
+# Build output
+# This folder is generated when you build your app for production.
+/dist
+/dist-ssr
+
+# Environment Variables
+# Contains environment-specific URLs or non-sensitive keys.
+.env
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-error.log
+yarn-debug.log
+
+# Vite specific cache
+.vite/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

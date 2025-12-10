@@ -1,0 +1,152 @@
+:root {
+  /* Variables for the bright theme */
+  --bg-color: #f4f7fa;
+  --text-primary: #1a202c;
+  --text-secondary: #5a677d;
+  --card-bg: #ffffff;
+  --border-color: #e2e8f0;
+}
+
+/* --- UPDATED: Bright Theme Card --- */
+.history-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  overflow: hidden;
+  display: flex;
+  height: 250px;
+  margin-bottom: 2rem;
+  flex-direction: row;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  color: var(--text-primary);
+}
+.history-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.card-image {
+  flex: 0 0 220px;
+  position: relative;
+}
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-content {
+  /* ENHANCED: Increased padding for more space */
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  /* ENHANCED: More space below the header */
+  margin-bottom: 1rem;
+}
+.card-header h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  color: var(--text-primary);
+}
+
+.status-badge {
+  padding: 0.25rem 0.8rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: white;
+  white-space: nowrap;
+}
+/* Status colors remain the same, they are bright and neat */
+.status-reported { background-color: #3b82f6; }
+.status-assigned { background-color: #f97116; }
+.status-in_progress { background-color: #eab308; }
+.status-resolved { background-color: #22c55e; }
+.status-unknown { background-color: #64748b; }
+
+.card-description {
+  color: var(--text-secondary);
+  flex-grow: 1; /* Ensures it pushes meta/progress down */
+  margin: 0 0 1.5rem 0; /* Clear spacing */
+  line-height: 1.6;
+}
+
+.card-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem; /* ENHANCED: More space in the meta grid */
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.meta-item span {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.severity-badge {
+  padding: 2px 8px; border-radius: 9999px; font-size: 0.7rem;
+  font-weight: 600; color: white; text-transform: uppercase;
+}
+.severity-critical { background-color: #ef4444; }
+.severity-high { background-color: #f59e0b; }
+.severity-medium { background-color: #facc15; }
+.severity-low { background-color: #64748b; }
+
+.card-separator {
+  border: none;
+  height: 1px;
+  background-color: var(--border-color);
+  margin: 1.5rem 0;
+}
+
+/* --- UPDATED: Clean, Solid-Color Progress Bar --- */
+.progress-section {
+  margin-top: auto; /* Pushes to the bottom */
+}
+.progress-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-secondary);
+}
+.progress-info span:last-child {
+  font-weight: 600;
+  /* UPDATED: We use a variable for dynamic color */
+  color: var(--progress-color, var(--text-primary));
+}
+
+.progress-bar-bg {
+  width: 100%;
+  background-color: #f1f5f9; /* Lighter grey for the background */
+  border-radius: 9999px;
+  height: 10px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+  /* UPDATED: Background is now a solid color from the status */
+  background-color: var(--progress-color);
+}
+
+/* Responsive Stacking remains the same */
+@media (max-width: 768px) {
+  .history-card { flex-direction: column; }
+  .card-image { flex-basis: 200px; }
+  .card-meta { grid-template-columns: 1fr; }
+}

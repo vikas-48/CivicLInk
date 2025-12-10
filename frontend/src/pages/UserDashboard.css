@@ -1,0 +1,180 @@
+:root {
+  /* Consistent bright theme variables */
+  --bg-color: #f4f7fa;
+  --text-primary: #1a202c;
+  --text-secondary: #5a677d;
+  --card-bg: #ffffff;
+  --border-color: #e2e8f0;
+  
+  --accent-1: #4F46E5; /* Indigo */
+  --accent-2: #0EA5E9; /* Sky Blue */
+
+  --user-color: #22c55e;   /* Green */
+  --worker-color: #f97316;  /* Orange */
+  --admin-color: #ef4444;   /* Red */
+  --info-color: #3b82f6;    /* Blue */
+}
+
+.dashboard-page {
+  padding: 2rem;
+  background-color: var(--bg-color);
+  min-height: calc(100vh - 80px); /* Adjust 80px based on your navbar height */
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1024px;
+  margin: 0 auto 2rem auto;
+}
+
+.dashboard-header h2 {
+  color: var(--text-primary);
+  font-size: 2rem;
+}
+
+.civic-score-badge {
+  background: linear-gradient(90deg, #f97316, #f59e0b);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(249, 115, 22, 0.3);
+}
+
+.report-card {
+  background: var(--card-bg);
+  padding: 2.5rem;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
+  max-width: 1024px;
+  margin: 0 auto;
+}
+
+.report-card-title {
+  margin-top: 0;
+  margin-bottom: 2rem;
+  text-align: center;
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.report-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+}
+
+.description-column, .proof-column {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.voice-input-box {
+  background: #f8fafc;
+  padding: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-color);
+}
+
+.voice-input-box label {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.voice-controls {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.dashboard-button {
+  border: none;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  color: white;
+}
+.dashboard-button:hover { filter: brightness(1.1); transform: translateY(-2px); }
+.dashboard-button:disabled { background-color: #94a3b8 !important; cursor: not-allowed; }
+
+.record-btn { background-color: var(--admin-color); }
+.stop-btn { background-color: var(--text-secondary); }
+.transcribe-btn { background-color: var(--user-color); margin-left: auto; }
+.submit-btn { background: linear-gradient(90deg, var(--accent-1), var(--accent-2)); width: 100%; padding: 0.8rem; font-size: 1rem; justify-content: center; }
+
+textarea.description-input {
+  width: 100%;
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  resize: vertical;
+  min-height: 150px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+textarea.description-input:focus {
+  outline: none;
+  border-color: var(--accent-1);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.2);
+}
+
+/* Custom File Upload */
+.file-dropzone {
+  border: 2px dashed var(--border-color);
+  border-radius: 12px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+.file-dropzone:hover {
+  border-color: var(--accent-1);
+  background-color: #fbfaff;
+}
+.file-dropzone input[type="file"] { display: none; }
+.file-dropzone p { color: var(--text-secondary); margin: 0.5rem 0 0 0; }
+.file-dropzone span { color: var(--accent-1); font-weight: 600; }
+
+.image-preview {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+.image-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Status Message */
+.status-message {
+  margin-top: 1.5rem;
+  text-align: center;
+  padding: 1rem;
+  border-radius: 8px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.status-message.success { background-color: #dcfce7; color: #166534; }
+.status-message.error { background-color: #fee2e2; color: #991b1b; }
+.status-message.info { background-color: #dbeafe; color: #1e40af; }
